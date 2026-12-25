@@ -1,0 +1,891 @@
+/* ==========================================================================
+   Aliya Sultana — True 3D WebGL & Glassmorphism Portfolio
+   Three.js + GSAP ScrollTrigger + Perspective 1200px 3D Cards
+   ========================================================================== */
+
+:root {
+  --bg-plum: #090512;
+  --bg-obsidian: #110921;
+  --glass-bg: rgba(24, 15, 44, 0.52);
+  --glass-bg-strong: rgba(14, 9, 28, 0.8);
+  --glass-border: rgba(232, 200, 245, 0.16);
+
+  --text-primary: #faf7ff;
+  --text-secondary: #cfc5e3;
+  --text-muted: #988db3;
+
+  --rose-accent: #f09bd4;
+  --violet-accent: #b47cff;
+  --cyan-accent: #67e8f9;
+  --lavender-soft: #e6d4ff;
+  --btn-gradient: linear-gradient(135deg, #e879c5 0%, #9b6dff 55%, #67e8f9 100%);
+
+  --shadow-3d: 0 28px 65px -16px rgba(4, 2, 12, 0.88),
+    0 0 38px -10px rgba(180, 124, 255, 0.22);
+  --shadow-3d-hover: 0 36px 80px -12px rgba(4, 2, 12, 0.95),
+    0 0 50px -4px rgba(103, 232, 249, 0.28);
+
+  --radius-xl: 24px;
+  --radius-lg: 18px;
+  --radius-md: 14px;
+  --radius-pill: 999px;
+
+  --font-sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-editorial: "Cormorant Garamond", Georgia, serif;
+  --font-mono: "JetBrains Mono", monospace;
+
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+  font-size: 16px;
+}
+
+body {
+  font-family: var(--font-sans);
+  color: var(--text-primary);
+  background: radial-gradient(circle at 75% 12%, #241242 0%, var(--bg-obsidian) 42%, var(--bg-plum) 100%);
+  line-height: 1.65;
+  min-height: 100vh;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+
+a {
+  color: var(--rose-accent);
+  text-decoration: none;
+  transition: color 0.25s ease;
+}
+
+a:hover { color: #ffffff; }
+
+ul { list-style: none; }
+
+.container {
+  width: 100%;
+  max-width: 1140px;
+  margin: 0 auto;
+  padding: 0 1.25rem;
+}
+
+/* ==========================================================================
+   Three.js 3D WebGL Background Canvas
+   ========================================================================== */
+#webgl-canvas {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: -2;
+  pointer-events: none;
+  display: block;
+}
+
+/* ==========================================================================
+   Sticky Frosted-Glass Navbar
+   ========================================================================== */
+.site-header {
+  position: sticky;
+  top: 0.75rem;
+  z-index: 1000;
+  padding: 0 1rem;
+  margin-top: 0.75rem;
+}
+
+.navbar {
+  max-width: 1140px;
+  margin: 0 auto;
+  background: var(--glass-bg-strong);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid var(--glass-border);
+  border-radius: var(--radius-pill);
+  box-shadow: var(--shadow-3d);
+  padding: 0.6rem 1.25rem;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.65rem;
+  font-weight: 700;
+  font-size: 0.96rem;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--text-primary);
+}
+
+.brand-mark {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: var(--btn-gradient);
+  color: #090512;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-mono);
+  font-weight: 700;
+  font-size: 0.82rem;
+  box-shadow: 0 0 18px rgba(180, 124, 255, 0.45);
+}
+
+.nav-toggle {
+  display: inline-flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 5px;
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  border: 1px solid var(--glass-border);
+  background: rgba(255, 255, 255, 0.06);
+  cursor: pointer;
+}
+
+.nav-toggle .bar {
+  width: 16px;
+  height: 1.6px;
+  background: var(--text-primary);
+  transition: transform 0.25s ease, opacity 0.25s ease;
+}
+
+.nav-toggle.is-open .bar:nth-child(1) { transform: translateY(6.6px) rotate(45deg); }
+.nav-toggle.is-open .bar:nth-child(2) { opacity: 0; }
+.nav-toggle.is-open .bar:nth-child(3) { transform: translateY(-6.6px) rotate(-45deg); }
+
+.nav-menu {
+  display: none;
+  width: 100%;
+  flex-direction: column;
+  gap: 0.35rem;
+  padding-top: 0.65rem;
+  border-top: 1px solid var(--glass-border);
+}
+
+.nav-menu.open { display: flex; }
+
+.nav-link {
+  display: block;
+  padding: 0.45rem 1rem;
+  border-radius: var(--radius-pill);
+  font-size: 0.82rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--text-secondary);
+  transition: all 0.25s ease;
+}
+
+.nav-link:hover {
+  color: #ffffff;
+  background: rgba(240, 155, 212, 0.14);
+}
+
+.nav-link.active {
+  color: #090512;
+  background: var(--lavender-soft);
+}
+
+.nav-cta-wrap { display: none; }
+
+/* ==========================================================================
+   3D Hero Stage + Orbiting Rings + Specular Sheen Sweep
+   ========================================================================== */
+.hero-section {
+  padding: 3rem 0 2.75rem;
+}
+
+.hero-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 2.75rem;
+  align-items: center;
+}
+
+.hero-kicker {
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--cyan-accent);
+  margin-bottom: 0.65rem;
+}
+
+.hero-name {
+  font-family: var(--font-sans);
+  font-size: clamp(2.2rem, 4.8vw, 3.45rem);
+  font-weight: 700;
+  line-height: 1.08;
+  letter-spacing: -0.02em;
+  color: var(--text-primary);
+  white-space: nowrap;
+  margin-bottom: 0.45rem;
+}
+
+.hero-editorial-line {
+  font-family: var(--font-sans);
+  font-size: clamp(1.25rem, 2.6vw, 1.75rem);
+  font-weight: 500;
+  line-height: 1.25;
+  color: var(--text-secondary);
+  margin-bottom: 1rem;
+}
+
+.hero-editorial-line em {
+  font-family: var(--font-editorial);
+  font-style: italic;
+  font-size: 1.2em;
+  color: var(--rose-accent);
+}
+
+.hero-tagline {
+  font-size: 0.96rem;
+  color: var(--text-secondary);
+  max-width: 500px;
+  margin-bottom: 1.45rem;
+}
+
+.hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.8rem;
+  margin-bottom: 1.35rem;
+}
+
+.availability-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  color: var(--text-muted);
+}
+
+.availability-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #6ee7b7;
+  box-shadow: 0 0 12px #6ee7b7;
+}
+
+/* 3D Hero Portrait Stage (Clean Frame, NO Overlays) */
+.hero-visual {
+  position: relative;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 340px;
+  perspective: 1100px;
+  transform-style: preserve-3d;
+}
+
+/* Single Subtle Outer Glow Ring */
+.orbit-ring {
+  position: absolute;
+  width: 345px;
+  height: 345px;
+  border-radius: 50%;
+  border: 1.5px solid rgba(240, 155, 212, 0.45);
+  box-shadow: 0 0 28px rgba(180, 124, 255, 0.28);
+  pointer-events: none;
+  animation: orbitTilt1 14s linear infinite;
+}
+
+@keyframes orbitTilt1 {
+  0% { transform: rotateX(68deg) rotateY(-14deg) rotateZ(0deg); }
+  100% { transform: rotateX(68deg) rotateY(-14deg) rotateZ(360deg); }
+}
+
+/* Tilted 3D Portrait Glass Card with Specular Sheen Sweep */
+.portrait-3d-card {
+  position: relative;
+  width: 256px;
+  height: 312px;
+  border-radius: 26px;
+  padding: 5px;
+  background: linear-gradient(135deg, rgba(240, 155, 212, 0.78), rgba(180, 124, 255, 0.65), rgba(103, 232, 249, 0.7));
+  box-shadow: 0 32px 70px rgba(4, 2, 12, 0.9), 0 0 55px rgba(180, 124, 255, 0.34);
+  transform-style: preserve-3d;
+  overflow: hidden;
+  transition: transform 0.22s var(--ease-out);
+  z-index: 2;
+}
+
+.portrait-3d-card::after {
+  content: "";
+  position: absolute;
+  top: -50%;
+  left: -75%;
+  width: 55%;
+  height: 200%;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(255, 255, 255, 0.32),
+    transparent
+  );
+  transform: rotate(25deg);
+  animation: sheenSweep 5.5s ease-in-out infinite;
+  pointer-events: none;
+}
+
+@keyframes sheenSweep {
+  0%, 55% { left: -75%; }
+  100% { left: 145%; }
+}
+
+.portrait-3d-card img {
+  width: 100%;
+  height: 100%;
+  border-radius: 22px;
+  object-fit: cover;
+  object-position: center top;
+  display: block;
+}
+
+.float-stat-card {
+  position: absolute;
+  background: rgba(18, 11, 35, 0.8);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  border: 1px solid rgba(232, 200, 245, 0.28);
+  border-radius: var(--radius-md);
+  padding: 0.75rem 1rem;
+  box-shadow: var(--shadow-3d);
+  z-index: 4;
+  transform: translateZ(36px);
+}
+
+.float-stat-card.top-right { top: 8px; right: 0; }
+.float-stat-card.bottom-left { bottom: 14px; left: 0; }
+.float-stat-card.bottom-right { bottom: -12px; right: 10px; }
+
+.float-stat-label {
+  font-family: var(--font-mono);
+  font-size: 0.65rem;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--cyan-accent);
+}
+
+.float-stat-val {
+  font-size: 0.96rem;
+  font-weight: 700;
+  color: var(--text-primary);
+  margin-top: 0.15rem;
+}
+
+/* ==========================================================================
+   Buttons
+   ========================================================================== */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  padding: 0.68rem 1.38rem;
+  border-radius: var(--radius-pill);
+  font-size: 0.82rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  cursor: pointer;
+  border: 1px solid transparent;
+  transition: transform 0.25s var(--ease-out), box-shadow 0.25s ease, border-color 0.25s ease;
+}
+
+.btn-primary {
+  background: var(--btn-gradient);
+  color: #090512;
+  font-weight: 700;
+  box-shadow: 0 10px 26px rgba(180, 124, 255, 0.34);
+}
+
+.btn-primary:hover {
+  transform: translateY(-3px) scale(1.02);
+  box-shadow: 0 14px 34px rgba(103, 232, 249, 0.38);
+  color: #090512;
+}
+
+.btn-glass {
+  background: rgba(255, 255, 255, 0.06);
+  color: var(--text-primary);
+  border-color: var(--glass-border);
+}
+
+.btn-glass:hover {
+  transform: translateY(-2px);
+  border-color: var(--cyan-accent);
+  color: #ffffff;
+}
+
+.btn-sm { padding: 0.44rem 1rem; font-size: 0.76rem; }
+
+/* ==========================================================================
+   True 3D Frosted Glass Cards (Perspective 1200px + Animated Gradient Border)
+   ========================================================================== */
+.section-block { margin-bottom: 2.5rem; }
+
+.section-head {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 0.75rem;
+  margin-bottom: 1.35rem;
+}
+
+.section-kicker {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  text-transform: uppercase;
+  letter-spacing: 0.14em;
+  color: var(--cyan-accent);
+  margin-bottom: 0.3rem;
+}
+
+.section-title {
+  font-size: clamp(1.5rem, 3vw, 2rem);
+  font-weight: 600;
+  line-height: 1.18;
+}
+
+.section-title em {
+  font-family: var(--font-editorial);
+  font-style: italic;
+  font-size: 1.15em;
+  color: var(--rose-accent);
+}
+
+.glass-card {
+  background: var(--glass-bg);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  border: 1px solid var(--glass-border);
+  border-radius: var(--radius-xl);
+  box-shadow: var(--shadow-3d);
+  padding: 1.55rem;
+  position: relative;
+  overflow: hidden;
+  transform-style: preserve-3d;
+  transition: transform 0.3s var(--ease-out), box-shadow 0.3s ease;
+}
+
+/* Animated gradient border on hover */
+.glass-card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  padding: 1.5px;
+  background: linear-gradient(
+    125deg,
+    rgba(240, 155, 212, 0.75),
+    rgba(180, 124, 255, 0.6),
+    rgba(103, 232, 249, 0.75),
+    rgba(240, 155, 212, 0.75)
+  );
+  background-size: 250% 250%;
+  -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  opacity: 0;
+  transition: opacity 0.35s ease;
+  animation: borderFlow 4s linear infinite;
+  pointer-events: none;
+}
+
+.glass-card:hover::before { opacity: 1; }
+
+@keyframes borderFlow {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+.glass-card:hover {
+  box-shadow: var(--shadow-3d-hover);
+}
+
+.spotlight-card::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(
+    360px circle at var(--mouse-x, 50%) var(--mouse-y, 50%),
+    rgba(103, 232, 249, 0.14),
+    rgba(240, 155, 212, 0.08) 40%,
+    transparent 70%
+  );
+  opacity: 0;
+  transition: opacity 0.35s ease;
+  pointer-events: none;
+}
+
+.spotlight-card:hover::after { opacity: 1; }
+
+/* Sequential 3D Hero Stagger & Skills Showcase Grid */
+.hero-3d-line {
+  transform-origin: center bottom;
+  will-change: transform, opacity;
+}
+
+.skills-showcase-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 0.75rem;
+}
+
+.skill-chip-3d {
+  background: rgba(16, 10, 32, 0.68);
+  border: 1px solid var(--glass-border);
+  border-radius: var(--radius-md);
+  padding: 0.85rem 1rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+  transform-style: preserve-3d;
+  transition: transform 0.25s var(--ease-out), border-color 0.25s ease, box-shadow 0.25s ease;
+}
+
+.skill-chip-3d:hover {
+  border-color: var(--cyan-accent);
+  box-shadow: 0 12px 28px rgba(103, 232, 249, 0.16);
+}
+
+.skill-chip-cat {
+  font-family: var(--font-mono);
+  font-size: 0.65rem;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--rose-accent);
+}
+
+.skill-chip-name {
+  font-size: 0.92rem;
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+@media (min-width: 768px) {
+  .skills-showcase-grid {
+    grid-template-columns: repeat(4, 1fr);
+  }
+}
+
+.bento-grid-3 { display: grid; grid-template-columns: 1fr; gap: 1.2rem; }
+.bento-grid-2 { display: grid; grid-template-columns: 1fr; gap: 1.2rem; }
+
+.card-tag {
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--rose-accent);
+  margin-bottom: 0.5rem;
+}
+
+.card-title {
+  font-size: 1.18rem;
+  font-weight: 700;
+  color: var(--text-primary);
+  margin-bottom: 0.45rem;
+}
+
+.card-desc {
+  font-size: 0.88rem;
+  color: var(--text-secondary);
+}
+
+.pill-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+  margin-top: 0.9rem;
+}
+
+.pill {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.32rem 0.76rem;
+  border-radius: var(--radius-pill);
+  font-size: 0.76rem;
+  font-weight: 600;
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid var(--glass-border);
+  color: var(--text-secondary);
+}
+
+/* jQuery Expandable Drawer */
+.toggle-details-btn {
+  margin-top: 0.85rem;
+  background: transparent;
+  border: none;
+  font-family: var(--font-mono);
+  font-size: 0.76rem;
+  font-weight: 600;
+  color: var(--cyan-accent);
+  cursor: pointer;
+}
+
+.toggle-details-btn:hover { text-decoration: underline; }
+
+.collapsible-body {
+  display: none;
+  margin-top: 0.8rem;
+  padding-top: 0.8rem;
+  border-top: 1px dashed var(--glass-border);
+  font-size: 0.86rem;
+  color: var(--text-secondary);
+}
+
+/* ==========================================================================
+   Animated Stat Counter Strip & Stepped Journey Strip
+   ========================================================================== */
+.stats-strip {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 1rem;
+  margin-bottom: 2.5rem;
+}
+
+.stat-box {
+  background: var(--glass-bg);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid var(--glass-border);
+  border-radius: var(--radius-lg);
+  padding: 1.2rem 1rem;
+  text-align: center;
+  transform-style: preserve-3d;
+}
+
+.stat-num {
+  font-family: var(--font-editorial);
+  font-size: 2.4rem;
+  font-weight: 600;
+  line-height: 1.05;
+  background: var(--btn-gradient);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.stat-lbl {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--text-muted);
+  margin-top: 0.35rem;
+}
+
+.journey-strip {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1rem;
+}
+
+.journey-step {
+  background: rgba(14, 9, 28, 0.62);
+  border: 1px solid var(--glass-border);
+  border-radius: var(--radius-lg);
+  padding: 1.15rem;
+}
+
+.step-num {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: var(--cyan-accent);
+  margin-bottom: 0.35rem;
+}
+
+.step-title {
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--text-primary);
+}
+
+.step-meta {
+  font-size: 0.84rem;
+  color: var(--text-secondary);
+  margin-top: 0.2rem;
+}
+
+/* Bio-data Table & Contact Banner */
+.about-table { width: 100%; border-collapse: collapse; }
+.about-table tr { border-bottom: 1px solid var(--glass-border); }
+.about-table tr:last-child { border-bottom: none; }
+
+.about-table th {
+  font-family: var(--font-mono);
+  text-align: left;
+  padding: 0.85rem 0.5rem 0.85rem 0;
+  width: 36%;
+  font-size: 0.78rem;
+  color: var(--cyan-accent);
+}
+
+.about-table td {
+  padding: 0.85rem 0;
+  font-size: 0.94rem;
+  color: var(--text-primary);
+}
+
+.contact-banner {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.5rem;
+  align-items: center;
+}
+
+.contact-links {
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+  font-size: 0.9rem;
+  color: var(--text-secondary);
+}
+
+.site-footer {
+  text-align: center;
+  padding: 0.5rem 1rem 2.25rem;
+  font-family: var(--font-mono);
+  font-size: 0.76rem;
+  color: var(--text-muted);
+}
+
+/* ==========================================================================
+   Responsive Breakpoints
+   ========================================================================== */
+@media (min-width: 768px) {
+  .nav-toggle { display: none; }
+  .nav-cta-wrap { display: inline-flex; }
+
+  .nav-menu {
+    display: flex !important;
+    width: auto;
+    flex-direction: row;
+    align-items: center;
+    gap: 0.35rem;
+    padding: 0;
+    border-top: none;
+  }
+
+  .hero-grid {
+    grid-template-columns: 1.15fr 0.85fr;
+    gap: 2.5rem;
+  }
+
+  .portrait-3d-card {
+    width: 275px;
+    height: 330px;
+  }
+
+  .bento-grid-3 { grid-template-columns: repeat(3, 1fr); }
+  .bento-grid-2 { grid-template-columns: repeat(2, 1fr); }
+  .stats-strip { grid-template-columns: repeat(4, 1fr); }
+  .journey-strip { grid-template-columns: repeat(3, 1fr); }
+  .contact-banner { grid-template-columns: 1.3fr 0.7fr; }
+}
+
+/* ==========================================================================
+   Crisp White-Paper Print Stylesheet (@media print)
+   ========================================================================== */
+@media print {
+  * {
+    box-shadow: none !important;
+    text-shadow: none !important;
+    animation: none !important;
+    transition: none !important;
+  }
+
+  body {
+    background: #ffffff !important;
+    color: #111827 !important;
+    font-size: 10.5pt;
+    line-height: 1.45;
+  }
+
+  #webgl-canvas,
+  .orbit-ring,
+  .site-header,
+  .hero-actions,
+  .toggle-details-btn,
+  .site-footer,
+  .no-print {
+    display: none !important;
+  }
+
+  .glass-card,
+  .journey-step,
+  .float-stat-card,
+  .stat-box {
+    background: #ffffff !important;
+    backdrop-filter: none !important;
+    border: 1px solid #d1d5db !important;
+    border-radius: 8px !important;
+    padding: 0.8rem !important;
+    margin-bottom: 0.65rem !important;
+    transform: none !important;
+    break-inside: avoid;
+  }
+
+  .glass-card::before,
+  .glass-card::after,
+  .portrait-3d-card::after {
+    display: none !important;
+  }
+
+  .portrait-3d-card {
+    width: 115px !important;
+    height: 135px !important;
+    background: #e5e7eb !important;
+  }
+
+  .hero-name,
+  .hero-editorial-line,
+  .hero-editorial-line em,
+  .section-title,
+  .section-title em,
+  .card-title,
+  .step-title,
+  .float-stat-val,
+  .stat-num {
+    -webkit-text-fill-color: #111827 !important;
+    color: #111827 !important;
+  }
+
+  .hero-tagline,
+  .card-desc,
+  .step-meta,
+  .contact-links {
+    color: #374151 !important;
+  }
+
+  .pill {
+    background: #f3f4f6 !important;
+    color: #111827 !important;
+    border: 1px solid #d1d5db !important;
+  }
+
+  .collapsible-body { display: block !important; }
+}

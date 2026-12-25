@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>About — Aliya Sultana</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;1,600&family=JetBrains+Mono:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <canvas id="webgl-canvas" aria-hidden="true"></canvas>
+
+  <header class="site-header">
+    <nav class="navbar" aria-label="Primary Navigation">
+      <a href="index.html" class="brand">
+        <span class="brand-mark">AS</span>
+        <span>Aliya Sultana</span>
+      </a>
+
+      <button
+        id="navToggle"
+        class="nav-toggle"
+        type="button"
+        aria-label="Toggle navigation menu"
+        aria-expanded="false"
+        aria-controls="navMenu"
+      >
+        <span class="bar"></span>
+        <span class="bar"></span>
+        <span class="bar"></span>
+      </button>
+
+      <ul id="navMenu" class="nav-menu">
+        <li><a href="index.html" class="nav-link">Home</a></li>
+        <li><a href="biodata.html" class="nav-link active" aria-current="page">About</a></li>
+        <li><a href="projects.html" class="nav-link">Projects</a></li>
+      </ul>
+
+      <div class="nav-cta-wrap no-print">
+        <a href="mailto:aliyasultana1106@gmail.com" class="btn btn-glass btn-sm">Let's Connect</a>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+    <div class="container">
+      <section class="hero-section" style="padding-bottom: 1.5rem;">
+        <p class="hero-kicker hero-3d-line">About Me</p>
+        <h1 class="hero-name hero-3d-line">ALIYA SULTANA</h1>
+        <p class="hero-editorial-line hero-3d-line">
+          Software Engineer &amp; <em>Cybersecurity Enthusiast.</em>
+        </p>
+        <p class="hero-tagline hero-3d-line">
+          Building reliable software, secure systems, and clear technical solutions.
+        </p>
+      </section>
+
+      <section class="glass-card tilt-card spotlight-card section-block gs-reveal">
+        <div class="section-head">
+          <div>
+            <p class="section-kicker">Personal Profile</p>
+            <h2 class="section-title">Bio-data &amp; <em>Background</em></h2>
+          </div>
+        </div>
+
+        <table class="about-table">
+          <tbody>
+            <tr>
+              <th scope="row">Full Name</th>
+              <td>Aliya Sultana</td>
+            </tr>
+            <tr>
+              <th scope="row">Date of Birth</th>
+              <td>11/10/2006</td>
+            </tr>
+            <tr>
+              <th scope="row">Nationality</th>
+              <td>Indian</td>
+            </tr>
+            <tr>
+              <th scope="row">Location</th>
+              <td>Shivamogga, Karnataka, India</td>
+            </tr>
+            <tr>
+              <th scope="row">Languages</th>
+              <td>English, Hindi, Urdu</td>
+            </tr>
+            <tr>
+              <th scope="row">Interests</th>
+              <td>Web Design, Content Creation, Badminton, Cooking</td>
+            </tr>
+          </tbody>
+        </table>
+      </section>
+
+      <section class="bento-grid-2 section-block gs-reveal">
+        <div class="glass-card tilt-card spotlight-card">
+          <p class="card-tag">Communication</p>
+          <h3 class="card-title">Languages Known</h3>
+          <div class="pill-row">
+            <span class="pill">English</span>
+            <span class="pill">Hindi</span>
+            <span class="pill">Urdu</span>
+          </div>
+        </div>
+
+        <div class="glass-card tilt-card spotlight-card">
+          <p class="card-tag">Beyond Code</p>
+          <h3 class="card-title">Interests</h3>
+          <div class="pill-row">
+            <span class="pill">Web Design</span>
+            <span class="pill">Content Creation</span>
+            <span class="pill">Badminton</span>
+            <span class="pill">Cooking</span>
+          </div>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <p>Aliya Sultana · Shivamogga, Karnataka, India</p>
+  </footer>
+
+  <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>

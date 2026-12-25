@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Projects — Aliya Sultana</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;1,600&family=JetBrains+Mono:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <canvas id="webgl-canvas" aria-hidden="true"></canvas>
+
+  <header class="site-header">
+    <nav class="navbar" aria-label="Primary Navigation">
+      <a href="index.html" class="brand">
+        <span class="brand-mark">AS</span>
+        <span>Aliya Sultana</span>
+      </a>
+
+      <button
+        id="navToggle"
+        class="nav-toggle"
+        type="button"
+        aria-label="Toggle navigation menu"
+        aria-expanded="false"
+        aria-controls="navMenu"
+      >
+        <span class="bar"></span>
+        <span class="bar"></span>
+        <span class="bar"></span>
+      </button>
+
+      <ul id="navMenu" class="nav-menu">
+        <li><a href="index.html" class="nav-link">Home</a></li>
+        <li><a href="biodata.html" class="nav-link">About</a></li>
+        <li><a href="projects.html" class="nav-link active" aria-current="page">Projects</a></li>
+      </ul>
+
+      <div class="nav-cta-wrap no-print">
+        <a href="https://github.com/aliya0611" target="_blank" rel="noopener noreferrer" class="btn btn-glass btn-sm">
+          GitHub ↗
+        </a>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+    <div class="container">
+      <section class="hero-section" style="padding-bottom: 1.5rem;">
+        <p class="hero-kicker hero-3d-line">Featured Projects &amp; Stack</p>
+        <h1 class="hero-name hero-3d-line">ALIYA SULTANA</h1>
+        <p class="hero-editorial-line hero-3d-line">
+          Software Engineer &amp; <em>Cybersecurity Enthusiast.</em>
+        </p>
+        <p class="hero-tagline hero-3d-line">
+          Building reliable software, secure systems, and clear technical solutions.
+        </p>
+      </section>
+
+      <!-- Featured Project Card with jQuery Expandable Details -->
+      <section class="glass-card tilt-card spotlight-card section-block gs-reveal">
+        <p class="card-tag">Featured Web Application &amp; Research</p>
+        <h2 class="section-title" style="margin-bottom: 0.75rem;">
+          College Bus Allocation <em>Web App</em>
+        </h2>
+        <p class="card-desc">
+          A mobile-first web application built with Python Flask, SQLite, HTML, CSS, and JavaScript
+          to streamline college bus routes, daily student slot updates, and seat capacity tracking.
+          Accompanied by an IEEE-format research paper.
+        </p>
+
+        <div class="pill-row">
+          <span class="pill">Python</span>
+          <span class="pill">Flask</span>
+          <span class="pill">SQLite</span>
+          <span class="pill">HTML5</span>
+          <span class="pill">CSS3</span>
+          <span class="pill">JavaScript</span>
+        </div>
+
+        <button
+          type="button"
+          class="toggle-details-btn"
+          aria-expanded="false"
+          data-target="project-bus-details"
+          data-show-label="Explore architecture &amp; IEEE paper"
+          data-hide-label="Hide architecture &amp; IEEE paper"
+        >
+          <span class="btn-label">Explore architecture &amp; IEEE paper</span>
+          <span class="btn-arrow">▾</span>
+        </button>
+
+        <div id="project-bus-details" class="collapsible-body">
+          <div class="bento-grid-2">
+            <div class="journey-step">
+              <div class="step-num">01 · Backend &amp; Capacity Tracking</div>
+              <p class="step-meta">
+                Python Flask + SQLite persistence manages bus routes, daily student slot updates, and
+                real-time seat capacity limits.
+              </p>
+            </div>
+            <div class="journey-step">
+              <div class="step-num">02 · IEEE-Format Research Paper</div>
+              <p class="step-meta">
+                Authored an IEEE-format research paper documenting the system design, workflow, and
+                mobile-first implementation.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Dedicated Sequential Skills Showcase (One-by-One Reveal) -->
+      <section class="glass-card spotlight-card section-block gs-reveal">
+        <div class="section-head">
+          <div>
+            <p class="section-kicker">Core CS &amp; Security Focus</p>
+            <h2 class="section-title">Technical <em>Skills</em></h2>
+          </div>
+          <span class="pill">Core CS &amp; Security</span>
+        </div>
+
+        <div class="skills-showcase-grid">
+          <div class="skill-chip-3d tilt-card">
+            <span class="skill-chip-cat">Language</span>
+            <span class="skill-chip-name">Python</span>
+          </div>
+          <div class="skill-chip-3d tilt-card">
+            <span class="skill-chip-cat">Language</span>
+            <span class="skill-chip-name">SQL</span>
+          </div>
+          <div class="skill-chip-3d tilt-card">
+            <span class="skill-chip-cat">Core CS &amp; Security</span>
+            <span class="skill-chip-name">Data Structures &amp; Algorithms</span>
+          </div>
+          <div class="skill-chip-3d tilt-card">
+            <span class="skill-chip-cat">Core CS &amp; Security</span>
+            <span class="skill-chip-name">OOP</span>
+          </div>
+          <div class="skill-chip-3d tilt-card">
+            <span class="skill-chip-cat">Core CS &amp; Security</span>
+            <span class="skill-chip-name">DBMS</span>
+          </div>
+          <div class="skill-chip-3d tilt-card">
+            <span class="skill-chip-cat">Core CS &amp; Security</span>
+            <span class="skill-chip-name">Computer Networks</span>
+          </div>
+          <div class="skill-chip-3d tilt-card">
+            <span class="skill-chip-cat">Tools &amp; Stack</span>
+            <span class="skill-chip-name">HTML5</span>
+          </div>
+          <div class="skill-chip-3d tilt-card">
+            <span class="skill-chip-cat">Tools &amp; Stack</span>
+            <span class="skill-chip-name">CSS3</span>
+          </div>
+          <div class="skill-chip-3d tilt-card">
+            <span class="skill-chip-cat">Tools &amp; Stack</span>
+            <span class="skill-chip-name">JavaScript</span>
+          </div>
+          <div class="skill-chip-3d tilt-card">
+            <span class="skill-chip-cat">Tools &amp; Stack</span>
+            <span class="skill-chip-name">jQuery</span>
+          </div>
+          <div class="skill-chip-3d tilt-card">
+            <span class="skill-chip-cat">Tools &amp; Stack</span>
+            <span class="skill-chip-name">Flask</span>
+          </div>
+          <div class="skill-chip-3d tilt-card">
+            <span class="skill-chip-cat">Tools &amp; Stack</span>
+            <span class="skill-chip-name">SQLite</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- Leadership & Volunteering -->
+      <section class="bento-grid-3 section-block gs-reveal">
+        <div class="glass-card tilt-card spotlight-card">
+          <p class="card-tag">Hackathons</p>
+          <h3 class="card-title">Team Leader</h3>
+          <p class="card-desc">
+            Led 3+ Hackathons (including Team AAMNOVA – Smart India Hackathon 2026).
+          </p>
+        </div>
+
+        <div class="glass-card tilt-card spotlight-card">
+          <p class="card-tag">Community</p>
+          <h3 class="card-title">Campus Ambassador</h3>
+          <p class="card-desc">
+            Anvesana Innovation and Entrepreneurs Forum.
+          </p>
+        </div>
+
+        <div class="glass-card tilt-card spotlight-card">
+          <p class="card-tag">Volunteering</p>
+          <h3 class="card-title">Active Volunteer</h3>
+          <p class="card-desc">
+            Contributed to campus events, technical workshops, and community initiatives.
+          </p>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <p>Aliya Sultana · Shivamogga, Karnataka, India</p>
+  </footer>
+
+  <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
